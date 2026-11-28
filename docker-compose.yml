@@ -18,7 +18,7 @@ services:
     ports:
       - "8081:8080"
   stream:
-    image: tiangolo/nginx-rtmp:latest
+    image: alfg/nginx-rtmp:latest
     restart: unless-stopped
     volumes:
       - ./nginx-rtmp.conf:/etc/nginx/nginx.conf:ro
