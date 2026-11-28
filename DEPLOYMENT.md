@@ -17,7 +17,7 @@ GitHub Pages hosts only the static frontend. The API and FFmpeg need a running c
 7. The HLS feed is configured internally as `http://stream:8080/hls/live.m3u8`. When the stream is active, the website's LIVE capture button is enabled after connecting to API.
 
 ## Connect frontend
-In Live Clipper, enter the API URL. GitHub Pages is HTTPS, so a public remote backend must also be HTTPS (otherwise the browser blocks mixed content). For remote access, put a TLS reverse proxy in front of the API, configure the origin to the Pages origin, and firewall the RTMP/API ports appropriately. Local PC test: use `http://localhost:8081` from the same PC.
+In Live Clipper, enter the API URL. GitHub Pages is HTTPS, so a public remote backend must also be HTTPS (otherwise the browser blocks mixed content). By default, Docker Compose binds API, RTMP and HLS ports to localhost only. For remote access, change the port bindings to your server interface, put a TLS reverse proxy in front of the API, configure the origin to the Pages origin, and firewall the RTMP/API ports appropriately. Local PC test: use `http://localhost:8081` from the same PC.
 
 ## Endpoints
 - `GET /api/status` — status and whether LIVE input is configured.
