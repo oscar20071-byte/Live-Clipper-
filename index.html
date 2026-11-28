@@ -130,6 +130,7 @@ startTabCaptureBtn.onclick=async()=>{
  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.MediaRecorder){tabCaptureStatus.textContent="Este navegador no admite captura de pestañas. Usa Chrome actualizado en HTTPS o localhost.";return;}
  if(tabCaptureActive)return;
  startTabCaptureBtn.disabled=true;
+ tabCaptureStatus.textContent="Abriendo el selector de pestaña de Chrome…";
  try{
   tabCaptureStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true});
   if(!tabCaptureStream.getVideoTracks().length)throw Error("No se compartió ninguna pestaña o pantalla.");
