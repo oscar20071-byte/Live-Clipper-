@@ -13,6 +13,8 @@
 - API status and health.
 
 ## LIVE on Windows
+
+After connecting the API in the app, use **Probar LIVE** to check that the configured HLS playlist is reachable and has readable streams. If the test fails, the backend must be restarted with a valid direct HLS playlist URL.
 The Windows launcher asks for an optional direct HLS playlist URL (HTTP/HTTPS) that you own or are authorized to clip. The web UI offers one-shot capture and automatic fixed-length segmentation into 15/30/45-second clips, for a capture window of 15–180 seconds. Blank HLS disables LIVE. It cannot extract platform page URLs or bypass DRM. RTMP ingest from OBS is available through Docker Compose.
 
 The browser detector combines audio loudness scores and sampled visual scene changes. This is a local heuristic, not semantic AI. Review clips manually before posting.
