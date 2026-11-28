@@ -17,6 +17,7 @@ test("frontend offers export queue and clip management",()=>{assert.match(page,/
 test("moment detector uses clip duration for overlap filtering",()=>{assert.match(page,/const clipLen=Number\(document\.getElementById\("clipPreset"\)\.value\)/);assert.match(page,/Math\.abs\(q\.a-p\.a\)<clipLen\*0\.8/);});
 test("moment detector combines adaptive audio with local visual-change analysis",()=>{assert.match(page,/decodeAudioData/);assert.match(page,/getImageData/);assert.match(page,/audioScore\.map/);assert.match(page,/Visual analysis skipped; audio fallback/);});
 test("backend restricts LIVE to configured source and durations",()=>{assert.match(backend,/if\(!HLS_URL\)/);assert.match(backend,/duration>180/);});
+test("backend supports automatic LIVE segmentation route",()=>{assert.match(backend,/\/api\/live\/auto-segment/);assert.match(backend,/segment_time/);});
 test("manual subtitle SRT time formats minutes beyond 59 seconds",()=>{assert.match(page,/Math\.floor\(sec\/60\)/);assert.match(page,/sec%60/);});
 test("manual SRT export writes actual newline escapes",()=>{assert.match(page,/content=\x271\\n00:00:00,000/);});
 test("crop controls support center and horizontal anchors",()=>{assert.match(page,/value="center"/);assert.match(page,/value="left"/);assert.match(page,/value="right"/);});
