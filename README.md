@@ -16,7 +16,7 @@ Free static web app plus optional self-hosted FFmpeg backend.
 GitHub Pages: https://oscar20071-byte.github.io/Live-Clipper-/
 
 ## Backend
-GitHub Pages itself does not run backend services. Windows local file exports work with Node + FFmpeg. LIVE ingest requires the included Docker Compose stack and OBS/authorized encoder; see [DEPLOYMENT.md](DEPLOYMENT.md).
+GitHub Pages itself does not run backend services. Windows supports local export and optional direct authorized HLS LIVE clipping (paste the compatible playlist when starting the backend). RTMP ingest from OBS uses the included Docker Compose stack; see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Constraints
 No arbitrary protected stream extraction, DRM bypass or access-control bypass. No semantic AI moment detector, face tracking or AI captions. Use only content you own or have permission to clip.
