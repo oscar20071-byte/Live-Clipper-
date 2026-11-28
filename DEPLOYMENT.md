@@ -22,8 +22,8 @@ In Live Clipper, enter the API URL. GitHub Pages is HTTPS, so a public remote ba
 ## Endpoints
 - `GET /api/status` — status and whether LIVE input is configured.
 - `GET /api/clips` — saved clips list (auth if API_KEY set).
-- `POST /api/clips/upload` — multipart video, start, duration, name, crop (center/top/bottom).
-- `POST /api/live/clip` — captures a configured HLS feed for duration (1–180 sec), crop (center/top/bottom).
+- `POST /api/clips/upload` — multipart video, start, duration, name, crop (center/left/right).
+- `POST /api/live/clip` — captures a configured HLS feed for duration (1–180 sec), crop (center/left/right).
 - `GET /api/clips/:name` — download.
 - `GET /api/clips/:name/preview` — preview stream.
 - `DELETE /api/clips/:name` — delete clip.
@@ -34,6 +34,6 @@ All protected routes use `X-API-Key`. Clips are stored in the persistent Docker 
 ## Limitations and safety
 - LIVE processing is configured for an RTMP stream you control/are authorized to send; the frontend paste-link box was intentionally removed because arbitrary platform links are not supported.
 - No AI transcript, no automatic content-semantic understanding. Audio-peak detector is heuristic.
-- Crop framing supports center/top/bottom anchors, not face/person tracking.
+- Crop framing supports center/left/right anchors, not face/person tracking.
 - You need a host that stays on and enough disk space. GitHub Pages does not run FFmpeg or backend processes.
 - Protect API/RTMP with TLS, firewall and strong keys before remote exposure.
