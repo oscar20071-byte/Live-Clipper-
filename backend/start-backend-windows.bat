@@ -26,6 +26,11 @@ if not exist node_modules (
 if not exist clips mkdir clips
 set CLIP_DIR=%CD%\clips
 set PORT=8080
+set HOST=127.0.0.1
+set HLS_URL=
+echo.
+set /p HLS_URL=Pega URL directa HLS autorizada (deja vacio para desactivar LIVE):
+echo.
 echo.
 echo Live Clipper API iniciando en http://localhost:8080
 echo Deja esta ventana abierta mientras usas la app.
