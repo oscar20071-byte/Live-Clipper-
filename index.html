@@ -27,13 +27,14 @@ const exportMomentsBtn=document.getElementById('exportMoments');
 exportMomentsBtn.onclick=async()=>{
  if(!sourceFile||!apiBase||!suggestions.length){detectStatus.textContent='Carga video, detecta momentos y conecta el servidor para exportar en lote.';return;}
  exportMomentsBtn.disabled=true;detectStatus.textContent='Exportando '+suggestions.length+' momentos en vertical…';
- let ok=0;const errors=[];
+ let ok=0;const errors=[],states=suggestions.map(()=> 'Pendiente');renderQueue(states);updateQueueProgress(0,suggestions.length);
  for(let i=0;i<suggestions.length;i++){
   const p=suggestions[i],fd=new FormData();fd.append('video',sourceFile);fd.append('start',String(p.a));fd.append('duration',String(Math.max(1,Math.min(180,p.b-p.a))));fd.append('name','momento-'+(i+1));
-  try{const r=await fetch(apiBase+'/api/clips/upload',{method:'POST',headers:apiHeaders(),body:fd});const d=await r.json();if(!r.ok)throw Error(d.error||'Export error');showServerClip(d.clip,d.download);ok++;}
-  catch(e){errors.push('Momento '+(i+1)+': '+e.message);}
+  try{const r=await fetch(apiBase+'/api/clips/upload',{method:'POST',headers:apiHeaders(),body:fd});const d=await r.json();if(!r.ok)throw Error(d.error||'Export error');showServerClip(d.clip,d.download);ok++;states[i]='Listo';}
+  catch(e){states[i]='Error';errors.push('Momento '+(i+1)+': '+e.message);}
+  renderQueue(states);updateQueueProgress(i+1,suggestions.length);
  }
- detectStatus.textContent='Lote terminado: '+ok+'/'+suggestions.length+' clips exportados.'+(errors.length?' · '+errors.join(' | '):'');
+ detectStatus.textContent='Lote terminado: '+ok+'/'+suggestions.length+' clips exportados.'+(errors.length?' · '+errors.join(' | '):'');queueStatus.textContent=errors.length?ok+' clips listos · '+errors.length+' errores':'Todos los clips se exportaron correctamente';
  exportMomentsBtn.disabled=!suggestions.length||!apiBase;
 };
 fileInput.addEventListener('change',()=>{sourceFile=fileInput.files[0];uploadClipBtn.disabled=!sourceFile||!apiBase;if(!sourceFile)return;if(fileUrl)URL.revokeObjectURL(fileUrl);fileUrl=URL.createObjectURL(sourceFile);video.src=fileUrl;video.hidden=false;make.disabled=false;detectBtn.disabled=false;video.onloadedmetadata=()=>{endEl.value=Math.min(15,video.duration).toFixed(1);startEl.max=video.duration;endEl.max=video.duration;statusEl.textContent='Video cargado · '+Math.round(video.duration)+' segundos';};});
