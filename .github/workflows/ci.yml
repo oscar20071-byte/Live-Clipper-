@@ -20,3 +20,8 @@ jobs:
         run: docker compose config --quiet
       - name: Build API container
         run: docker compose build api
+      - name: API integration smoke test
+        run: bash backend/integration-smoke.sh
+      - name: Stop containers and remove test volume
+        if: always()
+        run: docker compose down -v
