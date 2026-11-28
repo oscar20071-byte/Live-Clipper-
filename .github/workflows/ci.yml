@@ -14,6 +14,7 @@ jobs:
       - name: Backend and frontend syntax checks
         run: node --check backend/server.js
       - name: Run lightweight feature tests
-        run: node backend/test.js
+        run: npm test
+        working-directory: backend
       - name: Validate Docker Compose config
         run: docker compose config --quiet
