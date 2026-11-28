@@ -19,7 +19,7 @@ const safeName=s=>String(s||"clip").replace(/[^a-z0-9-_]/gi,"_").slice(0,50)||"c
 const id=()=>crypto.randomBytes(7).toString("hex");
 function run(cmd,args,timeout=300000){return new Promise((resolve,reject)=>{const p=spawn(cmd,args,{stdio:["ignore","pipe","pipe"]});let err="";p.stderr.on("data",d=>err+=d);const timer=setTimeout(()=>{p.kill("SIGKILL");reject(new Error("Process timed out"));},timeout);p.on("error",e=>{clearTimeout(timer);reject(e);});p.on("close",code=>{clearTimeout(timer);code===0?resolve():reject(new Error(err.slice(-1500)||cmd+" failed"));});});}
 const ffmpeg=(args,timeout)=>run("ffmpeg",args,timeout);
-function cropFilter(mode="center"){const anchor=mode==="left"?"0":mode==="right"?"1":"0.5";return "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-ow)*"+anchor+":(ih-oh)/2;}
+function cropFilter(mode="center"){const anchor=mode==="left"?"0":mode==="right"?"1":"0.5";return "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-ow)*"+anchor+":(ih-oh)/2";}
 function clipMeta(name){const p=path.join(OUT,name);return {name,size:fs.statSync(p).size,download:"/api/clips/"+encodeURIComponent(name),preview:"/api/clips/"+encodeURIComponent(name)+"/preview"};}
 app.get("/api/status",(req,res)=>res.json({ok:true,version:"2.1.0",liveConfigured:!!HLS_URL,liveInput:HLS_URL?"Configured authorized HLS source":"Not configured",verticalExport:true,clipDirectory:OUT}));
 app.get("/api/health",(req,res)=>res.json({status:"healthy"}));
