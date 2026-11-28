@@ -1,0 +1,16 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+import os from "node:os";
+
+const root=path.resolve(process.cwd(),"..");
+const backend=fs.readFileSync(path.join(root,"backend/server.js"),"utf8");
+const page=fs.readFileSync(path.join(root,"index.html"),"utf8");
+
+test("backend syntax is valid",()=>{const r=spawnSync(process.execPath,["--check",path.join(root,"backend/server.js")],{encoding:"utf8"});assert.equal(r.status,0,r.stderr);});
+test("frontend inline script parses",()=>{const m=page.match(/<script>([\\s\\S]*?)<\\/script>/);assert.ok(m,"inline script found");const p=path.join(os.tmpdir(),"live-clipper-inline-test.js");fs.writeFileSync(p,m[1]);const r=spawnSync(process.execPath,["--check",p],{encoding:"utf8"});fs.rmSync(p,{force:true});assert.equal(r.status,0,r.stderr);});
+test("backend has clip list, preview, delete and configured LIVE endpoints",()=>{assert.match(backend,/app\.get\("\/api\/status"/);assert.match(backend,/app\.post\("\/api\/live\/clip"/);assert.match(backend,/app\.get\("\/api\/clips"/);assert.match(backend,/\/preview/);assert.match(backend,/app\.delete\("\/api\/clips\/:name"/);});
+test("frontend offers export queue and clip management",()=>{assert.match(page,/Cola de exportación/);assert.match(page,/exportMoments/);assert.match(page,/Vista previa/);assert.match(page,/Eliminar/);assert.match(page,/cropMode/);});
+test("backend restricts LIVE to configured source and durations",()=>{assert.match(backend,/if\(!HLS_URL\)/);assert.match(backend,/duration>180/);});
