@@ -18,3 +18,5 @@ jobs:
         working-directory: backend
       - name: Validate Docker Compose config
         run: docker compose config --quiet
+      - name: Build API container
+        run: docker compose build api
