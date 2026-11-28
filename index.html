@@ -154,7 +154,7 @@ startTabCaptureBtn.onclick=async()=>{
     recorder.onerror=finish;
     recorder.start();
     const seconds=Number(document.getElementById("tabSegmentLength").value)||30;
-    tabCaptureTimer=setTimeout(()=>{if(recorder.state!=="inactive")recorder.stop();finish();},seconds*1000);
+    tabCaptureTimer=setTimeout(()=>{if(recorder.state!=="inactive")recorder.stop();},seconds*1000);
    });
    if(tabCaptureTimer){clearTimeout(tabCaptureTimer);tabCaptureTimer=null;}
    tabCaptureRecorder=null;
