@@ -1,31 +1,39 @@
-# Deploy the LIVE processing backend
+# Live Clipper backend — deployment (free self-host)
 
-This backend is for your own stream or a source you are authorized to broadcast/edit. GitHub Pages cannot run backend processing; use a computer/VPS with Docker. No paid API is required for this code, but a server must stay running to process a LIVE.
+GitHub Pages hosts only the static frontend. The API and FFmpeg need a running computer/server. This stack supports OBS RTMP ingest into your own nginx-rtmp service and configured HLS clipping. Use only streams you own or have permission to clip. It does not extract protected third-party platform streams or bypass DRM.
 
-## Install
-1. Install Docker Engine and Docker Compose on your host.
-2. Copy `.env.example` to `.env`. Set a long random `API_KEY` and set `ALLOWED_ORIGIN` to your GitHub Pages origin (example `https://oscar20071-byte.github.io`). Keep the API private.
-3. Start: `docker compose up -d --build`. First build compiles Whisper.cpp and downloads its tiny multilingual model; expect a large build and download.
-4. Check API: `http://HOST:8081/api/status`; HLS health: `http://HOST:8082/health`.
-5. In OBS, configure Server `rtmp://HOST:1935/live`, stream key `live`. Protect the server/firewall and allow ingest only from your own encoder/IP where possible. Never publish your RTMP endpoint/key.
-6. Stream to your server. HLS playlist should be `http://HOST:8082/hls/live.m3u8`.
-7. In the GitHub Pages app, connect using the API URL. For the Pages site (HTTPS), API must also be reachable over HTTPS; put a TLS reverse proxy in front of the API and configure the HTTPS API URL. Do not use plain HTTP from the public website (browser mixed-content block).
+## Run with Docker Compose
+1. Install Docker Desktop or Docker Engine + Compose on your host.
+2. Clone/download this repo.
+3. Create a `.env` file at repo root with:
+   ```env
+   API_KEY=replace-with-a-long-random-secret
+   ALLOWED_ORIGIN=https://oscar20071-byte.github.io
+   ```
+   For a private local-only test, `ALLOWED_ORIGIN=*` may be used. Do not expose the API publicly without HTTPS, a strong key and firewall rules.
+4. Run `docker compose up -d --build`. First build installs FFmpeg and Node packages.
+5. API status: `http://localhost:8081/api/status`. Stream health: `http://localhost:8082/health`.
+6. OBS custom stream: Server `rtmp://YOUR-HOST:1935/live`, stream key `live`. Do not share this endpoint publicly.
+7. The HLS feed is configured internally as `http://stream:8080/hls/live.m3u8`. When the stream is active, the website's LIVE capture button is enabled after connecting to API.
 
-## API endpoints
-- `GET /api/status`
-- `GET /api/clips` (auth required; list clip library)
-- `POST /api/live/clip` JSON `{"start":0,"duration":30}` (HLS input and vertical crop, 1–180 sec)
-- `POST /api/clips/upload` multipart fields `video`, optional `start`, `duration`, `name` (vertical output)
-- `GET /api/clips/:name` download (auth required)
-- `POST /api/clips/:name/subtitles` auto Whisper.cpp transcription to SRT (auth required)
+## Connect frontend
+In Live Clipper, enter the API URL. GitHub Pages is HTTPS, so a public remote backend must also be HTTPS (otherwise the browser blocks mixed content). For remote access, put a TLS reverse proxy in front of the API, configure the origin to the Pages origin, and firewall the RTMP/API ports appropriately. Local PC test: use `http://localhost:8081` from the same PC.
 
-Protected endpoints require `X-API-Key` header. The frontend offers an API-key input; it is not stored. Use HTTPS.
+## Endpoints
+- `GET /api/status` — status and whether LIVE input is configured.
+- `GET /api/clips` — saved clips list (auth if API_KEY set).
+- `POST /api/clips/upload` — multipart video, start, duration, name, crop (center/top/bottom).
+- `POST /api/live/clip` — captures a configured HLS feed for duration (1–180 sec), crop (center/top/bottom).
+- `GET /api/clips/:name` — download.
+- `GET /api/clips/:name/preview` — preview stream.
+- `DELETE /api/clips/:name` — delete clip.
+- `GET /api/health` — health check.
 
-## Automatic subtitles
-The backend image builds Whisper.cpp and downloads the multilingual tiny model, then extracts 16kHz mono WAV and transcribes it to SRT. This is approximate; verify names and timing. First build can take several minutes and requires internet access.
+All protected routes use `X-API-Key`. Clips are stored in the persistent Docker volume `clips`.
 
-## Important
-- It accepts RTMP ingest from an encoder you control; it does not extract arbitrary third-party livestream links.
-- Only process content you own or have permission to reuse.
-- This sample is not production hardened: use TLS, firewall restrictions, strong authentication, rate limiting, disk quotas, monitoring and backups before exposing it publicly.
-- GitHub Pages and backend are separate services; the backend is not deployed automatically by a GitHub commit.
+## Limitations and safety
+- LIVE processing is configured for an RTMP stream you control/are authorized to send; the frontend paste-link box was intentionally removed because arbitrary platform links are not supported.
+- No AI transcript, no automatic content-semantic understanding. Audio-peak detector is heuristic.
+- Crop framing supports center/top/bottom anchors, not face/person tracking.
+- You need a host that stays on and enough disk space. GitHub Pages does not run FFmpeg or backend processes.
+- Protect API/RTMP with TLS, firewall and strong keys before remote exposure.
