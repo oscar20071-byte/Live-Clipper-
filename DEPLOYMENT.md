@@ -21,6 +21,7 @@ In Live Clipper, enter the API URL. GitHub Pages is HTTPS, so a public remote ba
 
 ## Endpoints
 - `GET /api/status` — status and whether LIVE input is configured.
+- `GET /api/live/check` — verifies configured HLS connectivity using ffprobe and returns detected stream types.
 - `GET /api/clips` — saved clips list (auth if API_KEY set).
 - `POST /api/clips/upload` — multipart video, start, duration, name, crop (center/left/right).
 - `POST /api/live/clip` — captures one clip from a configured HLS feed (1–180 sec), crop (center/left/right).
