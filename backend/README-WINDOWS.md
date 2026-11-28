@@ -7,7 +7,7 @@
 5. In the web app, API URL is `http://localhost:8080`. If connecting from GitHub Pages, browser security/mixed content can block plain HTTP; local testing may require serving frontend locally.
 
 ## Windows local mode supports
-- MP4 vertical export, crop center/top/bottom.
+- MP4 vertical export, crop center/left/right.
 - Clip library list, preview/download/delete.
 - Upload clips and batch export.
 - API status and health.
