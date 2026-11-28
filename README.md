@@ -10,7 +10,7 @@ Free static web app plus optional self-hosted FFmpeg backend.
 - Configurable suggestion duration (15/25/40/60 sec).
 - Server clip preview, download and delete.
 - Crop anchor: center/left/right.
-- Optional LIVE clip capture and auto-segmentation (15/30/45 sec) from authorized configured RTMP→HLS or direct HLS sources.
+- LIVE source check button and optional clip capture/auto-segmentation (15/30/45 sec) from authorized configured RTMP→HLS or direct HLS sources.
 
 ## Web app
 GitHub Pages: https://oscar20071-byte.github.io/Live-Clipper-/
