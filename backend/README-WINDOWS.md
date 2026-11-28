@@ -1,14 +1,18 @@
-# Live Clipper — guía Windows (gratis)
+# Live Clipper — Windows local backend (free)
 
-## Iniciar el backend
-1. Instala Node.js y FFmpeg.
-2. Agrega FFmpeg `bin` a PATH de Windows.
-3. Descarga/clona el repositorio y entra en `backend`.
-4. Ejecuta `start-backend-windows.bat`.
-5. Mantén la ventana abierta; la web usa `http://localhost:8080`.
+1. Install Node.js and FFmpeg; add FFmpeg's `bin` folder to PATH.
+2. Download/clone the repo and enter `backend`.
+3. Run `start-backend-windows.bat`. It installs npm dependencies on first run and launches API on `http://localhost:8080`.
+4. Keep the terminal open while exporting.
+5. In the web app, API URL is `http://localhost:8080`. If connecting from GitHub Pages, browser security/mixed content can block plain HTTP; local testing may require serving frontend locally.
 
-## Exportar varios momentos
-En la web: carga un archivo de video, pulsa **Detectar momentos**, revisa las sugerencias y después **Exportar todos los momentos en 9:16**. El detector es local y heurístico (picos de volumen); no entiende el contexto de lo que se dice. Revisa cada clip antes de publicar. La exportación va en cola secuencial para no saturar el equipo.
+## Windows local mode supports
+- MP4 vertical export, crop center/top/bottom.
+- Clip library list, preview/download/delete.
+- Upload clips and batch export.
+- API status and health.
 
-## Privacidad y límites
-Los videos seleccionados se suben al backend local de tu PC para exportar MP4. No se envían a un servicio externo de transcripción. El sitio de GitHub Pages no puede capturar arbitrariamente cualquier URL LIVE; usa solo entradas de streaming compatibles que controles o para las que tengas autorización. No se salta DRM, restricciones ni controles de acceso.
+## LIVE limitation
+The Windows launcher does not install an RTMP/HLS receiver. LIVE clipping requires the Docker Compose stack in the repository root and an authorized OBS/RTMP feed. It cannot capture arbitrary platform live URLs or bypass DRM.
+
+The detector runs in-browser and uses loudness heuristics. Review clips manually before posting.
