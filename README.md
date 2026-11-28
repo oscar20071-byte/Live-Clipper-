@@ -1,19 +1,24 @@
-# Live Clipper
+# Live Clipper V2
 
-MVP gratuito de una interfaz para preparar clips de videos.
+Prototipo web gratuito para revisar y crear clips a partir de archivos de video que el usuario tenga permiso de editar.
 
-## Estado
-- Importar video desde el dispositivo.
-- Vista previa y selección de intervalo por segundos.
-- Recortar y descargar el segmento como WebM desde el navegador.
-- Interfaz responsive, instalable como PWA.
+## Funciones V2
+- Importar video local y previsualizarlo.
+- Recorte manual por segundos.
+- Analizador de audio local: sugiere hasta 8 segmentos con picos de volumen (heurística; no entiende la conversación y puede omitir momentos).
+- Seleccionar una sugerencia y cargar sus tiempos en el editor.
+- Crear y descargar clips WebM desde el navegador compatible.
+- Escribir un texto de subtítulo y descargarlo como archivo SRT independiente.
+- PWA, interfaz móvil y modo sin servidor para la parte local.
 
-## Lo que falta para clips LIVE desde enlace
-El campo LIVE es solo una interfaz: no captura ni descarga transmisiones. Para una función real hace falta un backend de procesamiento/captura compatible con el proveedor, revisar permisos y condiciones de uso, y añadir procesamiento de clips y subtítulos. No se deben usar enlaces privados ni saltarse controles de acceso.
+## Limitaciones actuales
+- El campo de enlace LIVE solo recibe el URL; no captura ni procesa transmisiones.
+- No genera transcripción ni subtítulos automáticos por voz. El SRT es texto manual.
+- El recorte se realiza localmente y el formato de salida WebM depende de las capacidades del navegador.
+- La detección de momentos se basa en volumen de audio, no en contenido, emoción o contexto.
 
-## Publicar
-1. En Settings del repo, activa GitHub Pages usando branch `main`, folder `/`.
-2. Espera la publicación y abre el enlace Pages del repositorio.
-3. En móvil, usa “Añadir a pantalla de inicio” / instalar si aparece.
+## LIVE desde enlaces
+La captura real de LIVE necesita un servidor de procesamiento, fuente compatible, permisos para reutilizar el contenido y una implementación de backend segura. No se debe intentar eludir controles de acceso ni descargar contenido privado.
 
-El prototipo trabaja localmente con el archivo que selecciones y no lo sube a un servidor.
+## Publicación
+En GitHub: Settings → Pages → Deploy from a branch → main → /(root) → Save.
