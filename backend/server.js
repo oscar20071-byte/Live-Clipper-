@@ -8,9 +8,9 @@ import { spawn } from "node:child_process";
 import crypto from "node:crypto";
 
 const app=express(),PORT=Number(process.env.PORT||8080),API_KEY=process.env.API_KEY||"";
-const HLS_URL=process.env.HLS_URL||"",ALLOWED_ORIGIN=(process.env.ALLOWED_ORIGIN||"*").split(",").map(x=>x.trim());
+const HLS_URL=process.env.HLS_URL||"",HOST=process.env.HOST||"0.0.0.0",ALLOWED_ORIGIN=(process.env.ALLOWED_ORIGIN||"*").split(",").map(x=>x.trim());
 const OUT=process.env.CLIP_DIR||path.join(process.cwd(),"clips"),MAX_UPLOAD=Number(process.env.MAX_UPLOAD_MB||800);
-fs.mkdirSync(OUT,{recursive:true});
+if(HLS_URL){const parsedHls=new URL(HLS_URL);if(!["http:","https:"].includes(parsedHls.protocol))throw new Error("HLS_URL must be an HTTP(S) playlist URL");}\nfs.mkdirSync(OUT,{recursive:true});
 app.use(cors({origin:(origin,cb)=>{if(!origin||ALLOWED_ORIGIN.includes("*")||ALLOWED_ORIGIN.includes(origin))return cb(null,true);cb(new Error("Origin not allowed"));}}));
 app.use(express.json({limit:"2mb"}));
 function auth(req,res,next){if(!API_KEY)return next();const supplied=req.get("x-api-key")||"",a=Buffer.from(supplied),b=Buffer.from(API_KEY);if(a.length!==b.length||!crypto.timingSafeEqual(a,b))return res.status(401).json({error:"API key required"});next();}
@@ -29,4 +29,4 @@ app.post("/api/live/clip",auth,async(req,res)=>{if(!HLS_URL)return res.status(50
 app.get("/api/clips/:name/preview",auth,(req,res)=>{const name=path.basename(decodeURIComponent(req.params.name)),file=path.join(OUT,name);if(!name.endsWith(".mp4")||!fs.existsSync(file))return res.status(404).json({error:"Clip not found"});res.sendFile(file);});
 app.get("/api/clips/:name",auth,(req,res)=>{const name=path.basename(decodeURIComponent(req.params.name)),file=path.join(OUT,name);if(!name.endsWith(".mp4")||!fs.existsSync(file))return res.status(404).json({error:"Clip not found"});res.download(file,name);});
 app.delete("/api/clips/:name",auth,(req,res)=>{const name=path.basename(decodeURIComponent(req.params.name)),file=path.join(OUT,name);if(!name.endsWith(".mp4")||!fs.existsSync(file))return res.status(404).json({error:"Clip not found"});fs.unlinkSync(file);res.json({ok:true,deleted:name});});
-app.listen(PORT,"0.0.0.0",()=>console.log("Live Clipper API v2.1 on port "+PORT));
+app.listen(PORT,HOST,()=>console.log("Live Clipper API v2.1 on "+HOST+":"+PORT));
