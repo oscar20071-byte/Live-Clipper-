@@ -12,7 +12,7 @@
 - Upload clips and batch export.
 - API status and health.
 
-## LIVE limitation
-The Windows launcher does not install an RTMP/HLS receiver. LIVE clipping requires the Docker Compose stack in the repository root and an authorized OBS/RTMP feed. It cannot capture arbitrary platform live URLs or bypass DRM.
+## LIVE on Windows
+The Windows launcher asks for an optional direct HLS playlist URL (HTTP/HTTPS) that you own or are authorized to clip. The web UI offers one-shot capture and automatic fixed-length segmentation into 15/30/45-second clips, for a capture window of 15–180 seconds. Blank HLS disables LIVE. It cannot extract platform page URLs or bypass DRM. RTMP ingest from OBS is available through Docker Compose.
 
-The detector runs in-browser and uses loudness heuristics. Review clips manually before posting.
+The browser detector combines audio loudness scores and sampled visual scene changes. This is a local heuristic, not semantic AI. Review clips manually before posting.
