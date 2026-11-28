@@ -9,8 +9,6 @@ services:
       ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-*}
       CLIP_DIR: /data/clips
       MAX_UPLOAD_MB: 800
-      WHISPER_BIN: /usr/local/bin/whisper-cli
-      WHISPER_MODEL: /models/ggml-tiny.bin
     volumes:
       - clips:/data/clips
     depends_on:
