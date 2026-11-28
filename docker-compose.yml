@@ -1,0 +1,31 @@
+services:
+  api:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      PORT: 8080
+      API_KEY: ${API_KEY:-}
+      HLS_URL: http://stream:8080/hls/live.m3u8
+      ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-*}
+      CLIP_DIR: /data/clips
+      MAX_UPLOAD_MB: 800
+      WHISPER_BIN: ${WHISPER_BIN:-}
+      WHISPER_MODEL: ${WHISPER_MODEL:-}
+    volumes:
+      - clips:/data/clips
+    depends_on:
+      - stream
+    ports:
+      - "8081:8080"
+  stream:
+    image: tiangolo/nginx-rtmp:latest
+    restart: unless-stopped
+    volumes:
+      - ./nginx-rtmp.conf:/etc/nginx/nginx.conf:ro
+      - hls:/tmp/hls
+    ports:
+      - "1935:1935"
+      - "8082:8080"
+volumes:
+  clips:
+  hls:
