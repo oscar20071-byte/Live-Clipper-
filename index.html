@@ -51,7 +51,7 @@ document.getElementById("loadVideoUrl").onclick=async()=>{
  const raw=videoUrlEl.value.trim();if(!raw){urlStatusEl.textContent="Pega primero la URL del vídeo.";return;}
  let parsed;try{parsed=new URL(raw);}catch{urlStatusEl.textContent="La URL no es válida.";return;}
  if(!["http:","https:"].includes(parsed.protocol)){urlStatusEl.textContent="Solo se admiten enlaces HTTP o HTTPS.";return;}
- if(!/\\.mp4(?:$|[?#])/i.test(parsed.pathname+parsed.search)){urlStatusEl.textContent="Este botón carga enlaces directos MP4. Para páginas de YouTube, TikTok, Twitch o Facebook, pulsa Abrir enlace y después usa Capturar pestaña.";return;}
+ if(!/\.mp4(?:$|[?#])/i.test(parsed.pathname+parsed.search)){urlStatusEl.textContent="Este botón carga enlaces directos MP4. Para páginas de YouTube, TikTok, Twitch o Facebook, pulsa Abrir enlace y después usa Capturar pestaña.";return;}
  const btn=document.getElementById("loadVideoUrl");btn.disabled=true;urlStatusEl.textContent="Descargando vídeo desde la URL…";
  try{
   const response=await fetch(parsed.href,{mode:"cors"});if(!response.ok)throw Error("El servidor respondió "+response.status);
